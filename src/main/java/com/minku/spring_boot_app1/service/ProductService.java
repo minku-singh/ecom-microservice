@@ -1,5 +1,6 @@
 package com.minku.spring_boot_app1.service;
 
+import com.minku.spring_boot_app1.ResourceNotFoundException;
 import com.minku.spring_boot_app1.model.Product;
 import com.minku.spring_boot_app1.repo.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +24,7 @@ public class ProductService {
         return "Saved!";
     }
 
-    public Optional<Product> getProductById(Integer id) {
-        return productRepository.findById(id);
+    public Product getProductById(Integer id) {
+        return productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Product not found!"));
     }
 }
