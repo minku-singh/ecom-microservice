@@ -2,18 +2,17 @@ package com.minku.spring_boot_app1.service;
 
 import com.minku.spring_boot_app1.ResourceNotFoundException;
 import com.minku.spring_boot_app1.model.Product;
-import com.minku.spring_boot_app1.repo.ProductRepository;
+import com.minku.spring_boot_app1.repo.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
 
     @Autowired
-    ProductRepository productRepository;
+    ProductRepo productRepository;
 
     public List<Product> getAllProducts() {
         return productRepository.findAll();
